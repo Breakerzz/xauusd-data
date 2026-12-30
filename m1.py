@@ -42,30 +42,43 @@ def push(n):
     subprocess.run(g + ["add", "m1"])
     if subprocess.run(g + ["diff", "--cached", "--quiet"]).returncode:
         subprocess.run(g + ["commit", "-qm", f"Data M1: {n} hari baru"])
-    subprocess.run(g + ["pull", "-q", "--rebase"])
+    subprocess.run(g + ["pull", "-q", "--rebase", "--autostash"])
     subprocess.run(g + ["push", "-q"])
 
+def days():
+    """Hari yang tidak dicakup HistData: sebelum 2009-03-16 dan sejak 2026-11-13. Yang terbaru dulu."""
+    one = dt.timedelta(days=1)
+    for start, end in ((dt.date(2026, 11, 13), dt.datetime.now(dt.UTC).date()), (dt.date(2003, 5, 5), dt.date(2009, 3, 16))):
+        d = start
+        while d < end:
+            if d.weekday() != 5:
+                yield d
+            d += one
+
 def main():
-    d, end, new, fails = dt.date(2003, 5, 5), dt.datetime.now(dt.UTC).date(), 0, 0
-    while d < end:
-        if d.weekday() != 5 and not os.path.exists(path(d)):
-            code = fetch(d)
+    new, streak = 0, 0
+    for _ in range(3):
+        for d in days():
+            if os.path.exists(path(d)):
+                continue
+            for attempt in range(6):
+                code = fetch(d)
+                if code in ("200", "404"):
+                    break
+                time.sleep(min(60, 5 * (attempt + 1)))
             if code == "200":
-                new, fails = new + 1, 0
+                new, streak = new + 1, 0
                 if new % 100 == 0:
                     push(100)
             else:
-                fails += 1
+                streak += 1
                 print(d, code, flush=True)
-                time.sleep(min(300, 5 * fails))
-                if code != "404" and fails < 30:
-                    continue
-                if fails >= 30:
-                    break
+                if streak >= 20:
+                    time.sleep(600)
+                    streak = 0
             time.sleep(1.5 + random.random())
-        d += dt.timedelta(days=1)
-    push(new % 100)
-    print("selesai", new, flush=True)
+        push(new % 100)
+    print("selesai", new, "gagal", [str(d) for d in days() if not os.path.exists(path(d))], flush=True)
 
 if __name__ == "__main__":
     main()

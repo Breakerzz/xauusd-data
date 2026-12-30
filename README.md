@@ -28,3 +28,9 @@ Pilih repo ini saat memulai sesi, lalu lanjutkan unduhan hanya untuk bulan yang 
 - XMRUSDT berhenti di Februari 2024.
 - Pakai: `from crypto import load; df = load("BTCUSDT", "4h")`
 - Perbarui: `python3 crypto.py`
+
+## XAUUSD M1
+- `histdata/` : M1 dari HistData.com, 16 Mar 2009 sampai 13 Nov 2026.
+- `m1/` : M1 harian dari Dukascopy untuk Mei 2003 - Mar 2009 dan sejak 13 Nov 2026 (sedang diisi, `python3 m1.py`).
+- Pakai HistData: `from hd import load; df = load("1h")` (UTC). Dukascopy: `m1.parse(tanggal)`.
+- Dua sumber punya sedikit beda harga; volume HistData selalu 0.
