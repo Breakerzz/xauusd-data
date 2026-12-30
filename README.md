@@ -22,3 +22,9 @@ Pilih repo ini saat memulai sesi, lalu lanjutkan unduhan hanya untuk bulan yang 
 
 ## Pakai di sesi mana pun
     git clone https://github.com/Breakerzz/xauusd-data
+
+## Intraday kripto (Binance spot, UTC, pasangan USDT)
+- `kripto/<PAIR>/1m/` BTC dan ETH; `kripto/<PAIR>/5m/` 18 koin lain. Data mulai 2017 atau saat koin terdaftar.
+- XMRUSDT berhenti di Februari 2024.
+- Pakai: `from crypto import load; df = load("BTCUSDT", "4h")`
+- Perbarui: `python3 crypto.py`
