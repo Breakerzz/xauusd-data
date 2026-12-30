@@ -3,7 +3,9 @@
 Data historis XAUUSD H1 (sumber: Dukascopy, BID) untuk backtest.
 
 ## Status (30 Des 2026)
-Belum lengkap: 45 dari ±288 file bulanan (2003-01 s/d ±2006 + 2015-03/04). Unduhan berjalan; push diulang berkala.
+LENGKAP: 287 file bulanan 2003-01 s/d 2026-11 (data riil mulai ±Mei 2003). Desember 2026 belum ada (bulan berjalan).
+- `XAUUSD_H1.csv`: semua jam termasuk bar akhir pekan datar (v=0)
+- `XAUUSD_H1_clean.csv`: hanya bar dengan volume > 0 (142.952 bar) — pakai ini untuk backtest
 
 ## Isi (diisi bertahap)
 - `raw/`   : file bulanan `XAUUSD_<tahun>_<bulan 00-11>_hour_1.bin`
