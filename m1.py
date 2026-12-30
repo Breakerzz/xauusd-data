@@ -55,10 +55,13 @@ def days():
                 yield d
             d += one
 
-def main():
+def main(k=0, n=1):
+    """Jalur k dari n mengerjakan hari ke-i dengan i % n == k. Hanya jalur 0 yang mem-push."""
     new, streak = 0, 0
     for _ in range(3):
-        for d in days():
+        for i, d in enumerate(days()):
+            if i % n != k:
+                continue
             if os.path.exists(path(d)):
                 continue
             for attempt in range(6):
@@ -68,7 +71,7 @@ def main():
                 time.sleep(min(60, 5 * (attempt + 1)))
             if code == "200":
                 new, streak = new + 1, 0
-                if new % 100 == 0:
+                if new % 100 == 0 and k == 0:
                     push(100)
             else:
                 streak += 1
@@ -77,8 +80,9 @@ def main():
                     time.sleep(600)
                     streak = 0
             time.sleep(1.5 + random.random())
-        push(new % 100)
+        if k == 0:
+            push(new % 100)
     print("selesai", new, "gagal", [str(d) for d in days() if not os.path.exists(path(d))], flush=True)
 
 if __name__ == "__main__":
-    main()
+    main(*map(int, sys.argv[1:3]))
