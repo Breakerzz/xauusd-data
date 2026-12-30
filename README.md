@@ -13,3 +13,12 @@ Belum lengkap: 45 dari ±288 file bulanan (2003-01 s/d ±2006 + 2015-03/04). Und
 Pilih repo ini saat memulai sesi, lalu lanjutkan unduhan hanya untuk bulan yang belum ada di `raw/`.
 
 `XAUUSD_H1.csv` = gabungan semua bulan yang sudah ada (kolom t UTC,o,h,l,c,v). Format `.bin`: LZMA-terdekompresi, record 24 byte `>IIIIIf` (detik dari awal bulan, open, close, low, high, volume), harga/1000.
+
+## Data harian (D1) multi-aset
+- `d1/<kelas>/<simbol>.csv` : saham_id, saham_us, indeks_etf, kripto, forex (sumber: Yahoo Finance). Daftar dan rentang: `d1/INDEX.csv`.
+- Perbarui: `python3 d1.py`
+- Daftar saham adalah pilihan saham utama, bukan seluruh bursa. Candle hari terakhir bisa belum tutup.
+- Belum diperiksa kualitasnya; cek lonjakan harga aneh (terutama forex) sebelum backtest.
+
+## Pakai di sesi mana pun
+    git clone https://github.com/Breakerzz/xauusd-data
