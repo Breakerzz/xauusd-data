@@ -32,7 +32,10 @@ Pilih repo ini saat memulai sesi, lalu lanjutkan unduhan hanya untuk bulan yang 
 - Perbarui: `python3 crypto.py`
 
 ## XAUUSD M1
-- `histdata/` : M1 dari HistData.com, 16 Mar 2009 sampai 13 Nov 2026.
-- `m1/` : M1 harian dari Dukascopy untuk Mei 2003 - Mar 2009 dan sejak 13 Nov 2026 (sedang diisi, `python3 m1.py`).
-- Pakai HistData: `from hd import load; df = load("1h")` (UTC). Dukascopy: `m1.parse(tanggal)`.
-- Dua sumber punya sedikit beda harga; volume HistData selalu 0.
+- **`dukascopy/m1/` : M1 LENGKAP 5 Mei 2003 s/d 30 Des 2026** (Dukascopy bid, UTC, 1 file .csv.gz per tahun, ±10,4 juta bar,
+  tanpa celah > 4 hari). Pakai: `from dkm1 import load; df = load()` atau `load("1h")`, `load(years=[2025, 2026])`.
+  Diunduh dengan `npx dukascopy-node -i xauusd -from 2003-01-01 -to 2026-12-31 -t m1 -f csv` per tahun.
+- `dukascopy/download/` : D1 Dukascopy 2002-2026 (`npx dukascopy-node ... -t d1`).
+- `histdata/` : M1 dari HistData.com, 16 Mar 2009 sampai 13 Nov 2026 (sumber kedua, untuk uji silang).
+  `from hd import load; df = load("1h")` (UTC). Volume HistData selalu 0.
+- `m1/` : potongan M1 Dukascopy per hari (.bi5) dari pengunduh lama; sudah tergantikan `dukascopy/m1/`.
