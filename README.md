@@ -39,3 +39,9 @@ Pilih repo ini saat memulai sesi, lalu lanjutkan unduhan hanya untuk bulan yang 
 - `histdata/` : M1 dari HistData.com, 16 Mar 2009 sampai 13 Nov 2026 (sumber kedua, untuk uji silang).
   `from hd import load; df = load("1h")` (UTC). Volume HistData selalu 0.
 - `m1/` : potongan M1 Dukascopy per hari (.bi5) dari pengunduh lama; sudah tergantikan `dukascopy/m1/`.
+
+## NAS100 M1 (Dukascopy USATECHIDXUSD)
+- `dukascopy/nas100_m1/NAS100_M1_YYYY.csv.gz`, bid, UTC, kolom timestamp(ms),open,high,low,close.
+- Rentang 2011-09-19 s/d 2026-12-30; data kosong 2011-09-24 s/d 2012-01-19, jadi pakai mulai 2012-01-19.
+- Bar saat pasar tutup diisi flat (O=H=L=C) oleh Dukascopy.
+- Loader: `from nas100 import load; df = load("1h")`.
